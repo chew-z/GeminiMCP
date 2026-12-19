@@ -1,28 +1,39 @@
 .DS_Store
 
 go.sum
+coverage.out
 bin/**
 
 .env
-.markdownlint.yaml
 logs/
 docs/reports/
+docs/retired/
 docs/nginx
 
 AGENTS.md
-GOLANG.md
 GODOC.md
 CODANNA.md
 LSP.md
+
+# scaffold-deployed container setup
+CONTAINER.md
+container-run.toml
 
 reports/**
 .repomix/
 repomix.config.json
 repomix-output.xml
 
-.claude/**
+# scaffold sidecars, replaced on refresh
+*.scaffold
+
+# tool config: rules tracked, the rest of the folder is local
+.claude/*
+!.claude/rules/
+.claude/rules/scaffold/
+.qoder/*
+!.qoder/rules/
 .codex/**
-.qoder/**
 .mcp.json
 
 .codanna/**
@@ -33,7 +44,5 @@ repomix-output.xml
 .fastembed_cache
 
 run_*.sh
-run_format.sh
-run_lint.sh
-run_test.sh
 .task/
+.vscode/
