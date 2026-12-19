@@ -286,7 +286,7 @@ type fetchAttemptParams struct {
 
 func performFetchRequest(ctx context.Context, p fetchAttemptParams) (*http.Response, fetchAttemptOutcome) {
 	logger := getLoggerFromContext(ctx)
-	req, err := http.NewRequestWithContext(ctx, "GET", p.apiURL, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, p.apiURL, nil)
 	if err != nil {
 		return nil, fetchAttemptOutcome{fatalErr: fmt.Errorf("failed to create request for %s: %w", p.filePath, err)}
 	}
@@ -430,11 +430,10 @@ func fetchSingleFile(ctx context.Context, s *GeminiServer, client *http.Client, 
 	})
 	if err != nil {
 		// Unwrap nonRetryableError so callers see the original error.
-		var nre *nonRetryableError
-		if errors.As(err, &nre) {
+		if nre, ok := errors.AsType[*nonRetryableError](err); ok {
 			return nil, nre.Unwrap()
 		}
-		return nil, fmt.Errorf("failed to fetch %s: %v", filePath, err)
+		return nil, fmt.Errorf("failed to fetch %s: %w", filePath, err)
 	}
 	return upload, nil
 }

@@ -139,7 +139,7 @@ func TestAuthMiddleware(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			req := httptest.NewRequest("GET", "/", nil)
+			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/", nil)
 			if tc.authHeader != "" {
 				req.Header.Set("Authorization", tc.authHeader)
 			}
@@ -251,10 +251,8 @@ func TestValidateJWT(t *testing.T) {
 			UserID:   "123",
 			Username: "testuser",
 			Role:     "user",
-			RegisteredClaims: jwt.RegisteredClaims{
-				Issuer:   "gemini-mcp",
-				Audience: jwt.ClaimStrings{"gemini-mcp-user"},
-			},
+			Issuer:   "gemini-mcp",
+			Audience: jwt.ClaimStrings{"gemini-mcp-user"},
 		})
 		wrongAlgTokenString, err := wrongAlgToken.SignedString([]byte(secret))
 		require.NoError(t, err)

@@ -189,7 +189,7 @@ func loadHTTPConfig(logger Logger) (httpTransportConfig, error) {
 
 	var corsOrigins []string
 	if originsStr := os.Getenv("GEMINI_HTTP_CORS_ORIGINS"); originsStr != "" {
-		for _, p := range strings.Split(originsStr, ",") {
+		for p := range strings.SplitSeq(originsStr, ",") {
 			if trimmed := strings.TrimSpace(p); trimmed != "" {
 				corsOrigins = append(corsOrigins, trimmed)
 			}

@@ -231,7 +231,7 @@ func (a *AuthMiddleware) HTTPContextFunc(
 		a.logger.Info("Authenticated user %s (%s) from %s", safeUser, safeRole, r.RemoteAddr)
 		exp := "none"
 		if claims.ExpiresAt != nil {
-			exp = claims.ExpiresAt.Time.Format(time.RFC3339)
+			exp = claims.ExpiresAt.Format(time.RFC3339)
 		}
 		a.logger.Debug("auth ok: subject=%s username=%s role=%s exp=%s from=%s",
 			safeID, safeUser, safeRole, exp, r.RemoteAddr)
@@ -276,16 +276,14 @@ func (a *AuthMiddleware) validateJWT(tokenString string) (*Claims, error) {
 func (a *AuthMiddleware) GenerateToken(userID, username, role string, expirationHours int) (string, error) {
 	now := time.Now()
 	claims := Claims{
-		UserID:   userID,
-		Username: username,
-		Role:     role,
-		RegisteredClaims: jwt.RegisteredClaims{
-			Issuer:    "gemini-mcp",
-			Audience:  jwt.ClaimStrings{"gemini-mcp-user"},
-			IssuedAt:  jwt.NewNumericDate(now),
-			ExpiresAt: jwt.NewNumericDate(now.Add(time.Duration(expirationHours) * time.Hour)),
-			NotBefore: jwt.NewNumericDate(now),
-		},
+		UserID:    userID,
+		Username:  username,
+		Role:      role,
+		Issuer:    "gemini-mcp",
+		Audience:  jwt.ClaimStrings{"gemini-mcp-user"},
+		IssuedAt:  jwt.NewNumericDate(now),
+		ExpiresAt: jwt.NewNumericDate(now.Add(time.Duration(expirationHours) * time.Hour)),
+		NotBefore: jwt.NewNumericDate(now),
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
