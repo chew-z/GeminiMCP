@@ -48,7 +48,7 @@ func startHTTPServer(ctx context.Context, mcpServer *server.MCPServer, config *C
 	case sig := <-sigChan:
 		logger.Info("Received signal %v, shutting down HTTP server...", sig)
 	case <-ctx.Done():
-		logger.Info("Context cancelled, shutting down HTTP server...")
+		logger.Info("Context canceled, shutting down HTTP server...")
 	}
 
 	// Graceful shutdown

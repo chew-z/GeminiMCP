@@ -125,7 +125,7 @@ func buildExplainCommitHandler(_ *GeminiServer) mcpPromptHandlerFunc {
 				"- `github_repo`: %q\n"+
 				"- `github_commits`: [%q]\n"+
 				"- `query`: %q\n\n"+
-				"The server will fetch the commit patch and attach it as a labelled context block. "+
+				"The server will fetch the commit patch and attach it as a labeled context block. "+
 				"You may combine github_commits with other github_* parameters if additional "+
 				"context is useful.",
 			owner+"/"+repo, sha, html.EscapeString(query),
@@ -166,7 +166,7 @@ func buildCompareRefsHandler(_ *GeminiServer) mcpPromptHandlerFunc {
 				"- `github_diff_base`: %q\n"+
 				"- `github_diff_head`: %q\n"+
 				"- `query`: %q\n\n"+
-				"The server will fetch the compare diff and attach it as a labelled context block. "+
+				"The server will fetch the compare diff and attach it as a labeled context block. "+
 				"If the compare range is too large, consider passing explicit commits via "+
 				"`github_commits` instead.",
 			owner+"/"+repo, base, head, html.EscapeString(query),

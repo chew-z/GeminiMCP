@@ -100,7 +100,7 @@ func TestTaskHooks(t *testing.T) {
 		assert.Contains(t, entries[0].msg, "error=boom")
 	})
 
-	t.Run("on_task_cancelled_logs_info", func(t *testing.T) {
+	t.Run("on_task_canceled_logs_info", func(t *testing.T) {
 		logger := &recordingLogger{}
 		hooks := newTaskHooks(logger)
 		require.Len(t, hooks.OnTaskCancelled, 1)
@@ -110,7 +110,7 @@ func TestTaskHooks(t *testing.T) {
 		entries := logger.snapshot()
 		require.Len(t, entries, 1)
 		assert.Equal(t, "INFO", entries[0].level)
-		assert.Contains(t, entries[0].msg, "task task-123 cancelled")
+		assert.Contains(t, entries[0].msg, "task task-123 canceled")
 		assert.Contains(t, entries[0].msg, "session=sess-1")
 		assert.Contains(t, entries[0].msg, "duration=250ms")
 	})

@@ -28,7 +28,7 @@ func TestQwenResponsesDialectThinkingForced(t *testing.T) {
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			p, server := newTestResponsesProviderWithDialect(t, qwenResponsesDialect{thinkingForced: true}, "qwen3.8-max", func(w http.ResponseWriter, r *http.Request) {
-				defer r.Body.Close()
+				defer func() { _ = r.Body.Close() }()
 				var body map[string]any
 				require.NoError(t, json.NewDecoder(r.Body).Decode(&body))
 				assert.Equal(t, tt.effort, body["reasoning"].(map[string]any)["effort"])
@@ -54,7 +54,7 @@ func TestQwenResponsesDialectRequestShape(t *testing.T) {
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			p, server := newTestResponsesProvider(t, func(w http.ResponseWriter, r *http.Request) {
-				defer r.Body.Close()
+				defer func() { _ = r.Body.Close() }()
 				var body map[string]any
 				require.NoError(t, json.NewDecoder(r.Body).Decode(&body))
 				assert.Equal(t, tt.effort, body["reasoning"].(map[string]any)["effort"])

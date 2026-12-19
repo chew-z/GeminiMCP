@@ -23,7 +23,7 @@ type progressEmitter interface {
 }
 
 // startProgressReporter begins emitting spec-compliant notifications/progress
-// at `interval` until the returned stop() is called or ctx is cancelled.
+// at `interval` until the returned stop() is called or ctx is canceled.
 // No-op (returns a no-op stop) when the client did not request progress via
 // _meta.progressToken, when the server is not retrievable from ctx, or when
 // interval <= 0.

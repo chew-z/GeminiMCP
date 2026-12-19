@@ -68,7 +68,7 @@ func TestCreateHTTPMiddleware(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			req := httptest.NewRequest(http.MethodPost, "http://mcp.local/mcp", nil)
+			req := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "http://mcp.local/mcp", nil)
 			req.RemoteAddr = "203.0.113.10:4242"
 			if tc.authHeader != "" {
 				req.Header.Set("Authorization", tc.authHeader)
@@ -119,7 +119,7 @@ func TestProtectedResourceMetadata(t *testing.T) {
 			mux.Handle(server.ProtectedResourceMetadataPath(cfg.HTTPPublicURL), httpSrv)
 		}
 
-		req := httptest.NewRequest(http.MethodGet, "http://mcp.local"+path, nil)
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "http://mcp.local"+path, nil)
 		rec := httptest.NewRecorder()
 		mux.ServeHTTP(rec, req)
 		return rec
@@ -353,7 +353,7 @@ func TestStreamableHTTPCORS_Headers(t *testing.T) {
 
 	doPreflight := func(t *testing.T, ts *httptest.Server, origin string, requestHeaders string, authHeader string) *http.Response {
 		t.Helper()
-		req, err := http.NewRequest(http.MethodOptions, ts.URL+"/mcp", nil)
+		req, err := http.NewRequestWithContext(t.Context(), http.MethodOptions, ts.URL+"/mcp", nil)
 		require.NoError(t, err)
 		req.Header.Set("Origin", origin)
 		req.Header.Set("Access-Control-Request-Method", "POST")
@@ -365,7 +365,9 @@ func TestStreamableHTTPCORS_Headers(t *testing.T) {
 		}
 		resp, err := ts.Client().Do(req)
 		require.NoError(t, err)
-		t.Cleanup(func() { _ = resp.Body.Close() })
+		// Callers assert only status and headers; closing here keeps bodyclose
+		// satisfied without a t.Cleanup closure the linter cannot see.
+		_ = resp.Body.Close()
 		return resp
 	}
 
@@ -374,7 +376,7 @@ func TestStreamableHTTPCORS_Headers(t *testing.T) {
 			HTTPCORSEnabled: true,
 			HTTPCORSOrigins: []string{allowed},
 		})
-		resp := doPreflight(t, ts, allowed,
+		resp := doPreflight(t, ts, allowed, //nolint:bodyclose // doPreflight closes resp.Body before returning
 			"Content-Type, Authorization, Mcp-Session-Id, Last-Event-ID, MCP-Protocol-Version", "")
 
 		assert.Less(t, resp.StatusCode, 300, "preflight should be 2xx, got %d", resp.StatusCode)
@@ -395,7 +397,7 @@ func TestStreamableHTTPCORS_Headers(t *testing.T) {
 			HTTPCORSEnabled: true,
 			HTTPCORSOrigins: []string{allowed},
 		})
-		req, err := http.NewRequest(http.MethodPost, ts.URL+"/mcp", strings.NewReader(`{"jsonrpc":"2.0","method":"ping","id":1}`))
+		req, err := http.NewRequestWithContext(t.Context(), http.MethodPost, ts.URL+"/mcp", strings.NewReader(`{"jsonrpc":"2.0","method":"ping","id":1}`))
 		require.NoError(t, err)
 		req.Header.Set("Origin", allowed)
 		req.Header.Set("Content-Type", "application/json")
@@ -412,7 +414,7 @@ func TestStreamableHTTPCORS_Headers(t *testing.T) {
 			HTTPCORSEnabled: true,
 			HTTPCORSOrigins: []string{allowed},
 		})
-		req, err := http.NewRequest(http.MethodPost, ts.URL+"/mcp", strings.NewReader(`{"jsonrpc":"2.0","method":"ping","id":1}`))
+		req, err := http.NewRequestWithContext(t.Context(), http.MethodPost, ts.URL+"/mcp", strings.NewReader(`{"jsonrpc":"2.0","method":"ping","id":1}`))
 		require.NoError(t, err)
 		req.Header.Set("Origin", "https://evil.example")
 		req.Header.Set("Content-Type", "application/json")
@@ -428,7 +430,7 @@ func TestStreamableHTTPCORS_Headers(t *testing.T) {
 			HTTPCORSEnabled: true,
 			HTTPCORSOrigins: []string{"*.example.com"},
 		})
-		req, err := http.NewRequest(http.MethodPost, ts.URL+"/mcp", strings.NewReader(`{"jsonrpc":"2.0","method":"ping","id":1}`))
+		req, err := http.NewRequestWithContext(t.Context(), http.MethodPost, ts.URL+"/mcp", strings.NewReader(`{"jsonrpc":"2.0","method":"ping","id":1}`))
 		require.NoError(t, err)
 		req.Header.Set("Origin", "https://api.example.com")
 		req.Header.Set("Content-Type", "application/json")
@@ -446,7 +448,7 @@ func TestStreamableHTTPCORS_Headers(t *testing.T) {
 			AuthEnabled:     true,
 			AuthSecretKey:   "12345678901234567890123456789012",
 		})
-		resp := doPreflight(t, ts, "https://anywhere.example", "Content-Type", "")
+		resp := doPreflight(t, ts, "https://anywhere.example", "Content-Type", "") //nolint:bodyclose // doPreflight closes resp.Body before returning
 		assert.Empty(t, resp.Header.Get("Access-Control-Allow-Origin"))
 	})
 
@@ -458,7 +460,7 @@ func TestStreamableHTTPCORS_Headers(t *testing.T) {
 				AuthEnabled:     true,
 				AuthSecretKey:   "12345678901234567890123456789012",
 			})
-			resp := doPreflight(t, ts, allowed, "Content-Type", "")
+			resp := doPreflight(t, ts, allowed, "Content-Type", "") //nolint:bodyclose // doPreflight closes resp.Body before returning
 			assert.Equal(t, "true", resp.Header.Get("Access-Control-Allow-Credentials"))
 		})
 		t.Run("auth disabled omits Allow-Credentials", func(t *testing.T) {
@@ -466,7 +468,7 @@ func TestStreamableHTTPCORS_Headers(t *testing.T) {
 				HTTPCORSEnabled: true,
 				HTTPCORSOrigins: []string{allowed},
 			})
-			resp := doPreflight(t, ts, allowed, "Content-Type", "")
+			resp := doPreflight(t, ts, allowed, "Content-Type", "") //nolint:bodyclose // doPreflight closes resp.Body before returning
 			assert.Empty(t, resp.Header.Get("Access-Control-Allow-Credentials"))
 		})
 	})
@@ -478,7 +480,7 @@ func TestStreamableHTTPCORS_Headers(t *testing.T) {
 			AuthEnabled:     true,
 			AuthSecretKey:   "12345678901234567890123456789012",
 		})
-		resp := doPreflight(t, ts, allowed, "Content-Type, Authorization, Mcp-Session-Id", "")
+		resp := doPreflight(t, ts, allowed, "Content-Type, Authorization, Mcp-Session-Id", "") //nolint:bodyclose // doPreflight closes resp.Body before returning
 		assert.Less(t, resp.StatusCode, 300, "preflight must succeed without Authorization, got %d", resp.StatusCode)
 		assert.Equal(t, allowed, resp.Header.Get("Access-Control-Allow-Origin"))
 		assert.Equal(t, "true", resp.Header.Get("Access-Control-Allow-Credentials"))

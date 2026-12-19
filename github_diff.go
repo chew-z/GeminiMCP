@@ -180,7 +180,7 @@ func githubAPIGetOnce(
 // take one more round if needed.
 func classifyGitHubStatus(ctx context.Context, resp *http.Response, logger Logger) error {
 	// Treat rate limit and server errors as retryable by returning errors
-	// that isRetryableError recognises.
+	// that isRetryableError recognizes.
 	if resp.StatusCode == http.StatusTooManyRequests {
 		waitForGitHubRateLimitReset(ctx, resp.Header, logger)
 		return fmt.Errorf("github api rate limit exceeded (429)")
@@ -197,12 +197,12 @@ func classifyGitHubStatus(ctx context.Context, resp *http.Response, logger Logge
 	}
 	body, rerr := io.ReadAll(io.LimitReader(resp.Body, 1024))
 	if rerr != nil {
-		return fmt.Errorf("github api %d: (failed to read body: %v)", resp.StatusCode, rerr)
+		return fmt.Errorf("github api %d: (failed to read body: %w)", resp.StatusCode, rerr)
 	}
 	return fmt.Errorf("github api %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
 }
 
-// waitForGitHubRateLimitReset honours rate-limit response headers when the
+// waitForGitHubRateLimitReset honors rate-limit response headers when the
 // implied wait is feasible (≤ 2 minutes), sleeping the current attempt until
 // the reset point. On genuine long resets it returns immediately and lets
 // the caller escalate via the standard retry backoff. When no usable header

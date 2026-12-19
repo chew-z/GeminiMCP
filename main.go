@@ -34,7 +34,7 @@ const serverWebsiteURL = "https://github.com/chew-z/GeminiMCP"
 
 // buildMCPServerOptions assembles the server.ServerOption list used by both
 // the normal startup path and the degraded-mode fallback in
-// handleStartupError. Centralising the list guarantees that panic recovery,
+// handleStartupError. Centralizing the list guarantees that panic recovery,
 // schema validation, and capability advertisements stay in lockstep across
 // both servers.
 func buildMCPServerOptions(config *Config, logger Logger) []server.ServerOption {
@@ -53,7 +53,7 @@ github_repo is required when using any github_* parameter. github_files requires
 		opts = append(opts,
 			server.WithTaskCapabilities(
 				true, // list:          tasks/list discoverable
-				true, // cancel:        tasks/cancel honoured
+				true, // cancel:        tasks/cancel honored
 				true, // toolCallTasks: tools may declare task support
 			),
 			server.WithMaxConcurrentTasks(config.MaxConcurrentTasks),
@@ -208,7 +208,7 @@ func runMain(args []string) int {
 	return runTransport(ctx, mcpServer, config, logger, flags.transport)
 }
 
-// logServerCapabilities summarises advertised MCP capabilities at startup so
+// logServerCapabilities summarizes advertised MCP capabilities at startup so
 // operators can see at a glance what the server will offer clients.
 func logServerCapabilities(logger Logger, config *Config) {
 	logger.Info("MCP capabilities: tools=true completions=true prompt_completion=true")

@@ -173,7 +173,7 @@ func (sw *SafeWriter) Write(format string, args ...any) {
 	if sw.failed {
 		return // Don't write if we've already failed
 	}
-	_, err := sw.builder.WriteString(fmt.Sprintf(format, args...))
+	_, err := fmt.Fprintf(sw.builder, format, args...)
 	if err != nil {
 		sw.logger.Error("Error writing to response: %v", err)
 		sw.failed = true

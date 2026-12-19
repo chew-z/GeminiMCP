@@ -39,7 +39,7 @@ func TestWrapUserTurnWithContextShape(t *testing.T) {
 		"owner/repo",
 		ctxParts,
 		fileParts,
-		"please summarise",
+		"please summarize",
 		nil,
 		"FINAL",
 	)
@@ -55,7 +55,7 @@ func TestWrapUserTurnWithContextShape(t *testing.T) {
 		"  <file path=\"README.md\" ref=\"main\" kind=\"text\" mime=\"text/plain\">readme</file>\n" +
 		"</context>\n\n" +
 		"USING THE CONTEXT PROVIDED ABOVE, YOUR TASK IS:\n\n" +
-		"<task>\n  <query>please summarise</query>\n</task>\n\n" +
+		"<task>\n  <query>please summarize</query>\n</task>\n\n" +
 		"<final_instruction>\nFINAL\n</final_instruction>\n"
 	assert.Equal(t, want, got)
 }

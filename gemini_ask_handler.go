@@ -432,7 +432,7 @@ func (s *GeminiServer) gatherGitHubFiles(
 
 // processWithFiles handles a provider request with any combination of
 // pre-built github-context XML parts (commits / diff / PR bundle) and file
-// attachments. Everything is placed BEFORE the query to maximise implicit
+// attachments. Everything is placed BEFORE the query to maximize implicit
 // caching — stable content at the front can be cached across calls.
 //
 // The stable merge order is:

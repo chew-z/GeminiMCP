@@ -39,7 +39,7 @@ func completedResponse(text string) string {
 
 func TestResponsesProviderRequestShape(t *testing.T) {
 	p, server := newTestResponsesProvider(t, func(w http.ResponseWriter, r *http.Request) {
-		defer r.Body.Close()
+		defer func() { _ = r.Body.Close() }()
 		var body map[string]any
 		require.NoError(t, json.NewDecoder(r.Body).Decode(&body))
 		assert.Equal(t, "qwen3.7-max", body["model"])
@@ -64,7 +64,7 @@ func TestResponsesProviderResponseParsing(t *testing.T) {
 		{"incomplete max", `{"object":"response","status":"incomplete","model":"served","incomplete_details":{"reason":"max_output_tokens"},"output":[{"type":"message","content":[{"type":"output_text","text":"partial"}]}]}`, "max_output_tokens", false},
 		{"incomplete filter", `{"object":"response","status":"incomplete","model":"served","incomplete_details":{"reason":"content_filter"},"output":[{"type":"message","content":[{"type":"output_text","text":"partial"}]}]}`, "content_filter", false},
 		{"failed", `{"object":"response","status":"failed","error":{"code":"server_error","message":"broken"}}`, "", true},
-		{"cancelled", `{"object":"response","status":"cancelled"}`, "", true},
+		{"canceled", `{"object":"response","status":"canceled"}`, "", true},
 		{"empty output", `{"object":"response","status":"completed","output":[]}`, "", true},
 	}
 	for _, tt := range tests {

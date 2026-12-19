@@ -12,7 +12,7 @@ import (
 
 // RetryAfterError is implemented by errors that carry a server-provided
 // backoff hint (e.g. from Retry-After or X-RateLimit-Reset headers).
-// withRetryClassified honours the hint instead of its own jitter backoff.
+// withRetryClassified honors the hint instead of its own jitter backoff.
 type RetryAfterError interface {
 	error
 	RetryAfter() time.Duration

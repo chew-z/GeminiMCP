@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"maps"
 	"sync"
 	"testing"
 	"testing/synctest"
@@ -27,9 +28,7 @@ func (r *recordingEmitter) SendNotificationToClient(_ context.Context, method st
 	defer r.mu.Unlock()
 	// Copy params to avoid test seeing later mutations.
 	copied := make(map[string]any, len(params))
-	for k, v := range params {
-		copied[k] = v
-	}
+	maps.Copy(copied, params)
 	r.calls = append(r.calls, recordedNotification{method: method, params: copied})
 	return nil
 }
@@ -40,16 +39,6 @@ func (r *recordingEmitter) snapshot() []recordedNotification {
 	out := make([]recordedNotification, len(r.calls))
 	copy(out, r.calls)
 	return out
-}
-
-// reqWithProgressToken builds a minimal CallToolRequest that carries a
-// progress token, mirroring what a progress-aware MCP client sends.
-func reqWithProgressToken(token any) mcp.CallToolRequest {
-	return mcp.CallToolRequest{
-		Params: mcp.CallToolParams{
-			Meta: &mcp.Meta{ProgressToken: token},
-		},
-	}
 }
 
 func TestProgressReporter(t *testing.T) {

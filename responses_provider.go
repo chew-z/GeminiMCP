@@ -42,7 +42,7 @@ func newResponsesProvider(cfg ProviderConfig, dialect responsesDialect, logger L
 
 func (p *responsesProvider) Generate(ctx context.Context, req GenerationRequest) (*GenerationResponse, error) {
 	if p == nil || p.dialect == nil {
-		return nil, errors.New("Responses provider not initialized")
+		return nil, errors.New("responses provider not initialized")
 	}
 	params := p.buildResponseParams(req)
 	resp, err := p.client.Responses.New(ctx, params, p.dialect.buildRequest(&params, req)...)
@@ -65,7 +65,7 @@ func (p *responsesProvider) buildResponseParams(req GenerationRequest) responses
 		input.WriteString(part.Text)
 	}
 	params := responses.ResponseNewParams{
-		Model: shared.ResponsesModel(p.model),
+		Model: p.model,
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: param.NewOpt(input.String()),
 		},
@@ -93,7 +93,7 @@ func convertResponse(resp *responses.Response) (*GenerationResponse, error) {
 	case responses.ResponseStatusFailed:
 		return nil, fmt.Errorf("response failed: %s", resp.Error.Message)
 	case responses.ResponseStatusCancelled:
-		return nil, errors.New("response was cancelled")
+		return nil, errors.New("response was canceled")
 	case responses.ResponseStatusIncomplete:
 		response.FinishReason = resp.IncompleteDetails.Reason
 		return response, nil
@@ -120,7 +120,7 @@ func mapResponseUsage(usage responses.ResponseUsage) UsageInfo {
 
 func (p *responsesProvider) IsRetryable(err error) bool {
 	if apiErr, ok := errors.AsType[*openai.Error](err); ok {
-		return apiErr.StatusCode == 429 || apiErr.StatusCode >= 500
+		return apiErr.StatusCode == http.StatusTooManyRequests || apiErr.StatusCode >= 500
 	}
 	return isRetryableByMessage(err)
 }

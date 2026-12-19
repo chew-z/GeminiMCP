@@ -48,7 +48,7 @@ func NewLogger(level LogLevel) Logger {
 }
 
 // parseLogLevel converts a case-insensitive string ("debug", "info", "warn",
-// "warning", "error") to a LogLevel. An empty or unrecognised value returns
+// "warning", "error") to a LogLevel. An empty or unrecognized value returns
 // the provided default.
 func parseLogLevel(s string, defaultLevel LogLevel) LogLevel {
 	switch strings.ToLower(strings.TrimSpace(s)) {

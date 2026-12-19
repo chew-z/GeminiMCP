@@ -25,7 +25,7 @@ func TestDeepSeekResponsesDialectRequestShape(t *testing.T) {
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			p, server := newTestResponsesProviderWithDialect(t, deepseekResponsesDialect{}, "deepseek-v4-pro", func(w http.ResponseWriter, r *http.Request) {
-				defer r.Body.Close()
+				defer func() { _ = r.Body.Close() }()
 				var body map[string]any
 				require.NoError(t, json.NewDecoder(r.Body).Decode(&body))
 				assert.Equal(t, tt.effort, body["reasoning"].(map[string]any)["effort"])
