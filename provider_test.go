@@ -66,13 +66,13 @@ func TestNewPrequalifyProvider(t *testing.T) {
 		require.True(t, ok)
 		assert.False(t, dialect.thinkingForced, "prequalify dialect must not be thinking-forced")
 	})
-	t.Run("deepseek pins deepseek-v4-flash", func(t *testing.T) {
+	t.Run("deepseek pins deepseek-flash", func(t *testing.T) {
 		cfg := &Config{Provider: ProviderConfig{Vendor: "deepseek", APIKey: "key", BaseURL: "https://ds.example", Model: "deepseek-v4-pro"}}
 		p, err := NewPrequalifyProvider(cfg, NewLogger(LevelError))
 		require.NoError(t, err)
 		rp, ok := p.(*responsesProvider)
 		require.True(t, ok)
-		assert.Equal(t, "deepseek-v4-flash", rp.model)
+		assert.Equal(t, "deepseek-flash", rp.model)
 		_, ok = rp.dialect.(deepseekResponsesDialect)
 		assert.True(t, ok, "deepseek prequalify must use deepseekResponsesDialect")
 	})

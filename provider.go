@@ -17,8 +17,8 @@ type ProviderConfig struct {
 }
 
 // deepseekModels is the static allowlist of supported DeepSeek models.
-// deepseek-v4-flash is also the prequalify model (prequalifyModelForVendor).
-var deepseekModels = []string{"deepseek-v4-pro", "deepseek-v4-flash"}
+// deepseek-flash is also the prequalify model (prequalifyModelForVendor).
+var deepseekModels = []string{"deepseek-v4-pro", "deepseek-flash"}
 
 // qwenModels is the Qwen model allowlist.
 var qwenModels = []string{"qwen3.7-max", "qwen3.7-plus", "qwen3.8-max"}
@@ -41,7 +41,7 @@ var thinkingForcedQwenModels = []string{"qwen3.8-max"}
 // generation in production (>300s, 8/8), while prequalifying on qwen3.7-plus
 // before a 3.8 generation works.
 var prequalifyModelForVendor = map[string]string{
-	"deepseek": "deepseek-v4-flash",
+	"deepseek": "deepseek-flash",
 	"qwen":     "qwen3.7-plus",
 }
 

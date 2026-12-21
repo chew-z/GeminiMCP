@@ -40,7 +40,7 @@ Claude Code `mcpServers` entry (stdio):
 {
   "gemini": {
     "command": "/path/to/bin/mcp-gemini",
-    "env": { "PROVIDER": "deepseek", "PROVIDER_API_KEY": "your-key", "PROVIDER_MODEL": "deepseek-v4-pro" }
+    "env": { "PROVIDER": "deepseek", "PROVIDER_API_KEY": "your-key", "PROVIDER_MODEL": "deepseek-flash" }
   }
 }
 ```

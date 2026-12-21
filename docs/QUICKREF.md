@@ -5,7 +5,7 @@
 ## Start the server
 
 ```bash
-PROVIDER=deepseek PROVIDER_API_KEY=... PROVIDER_MODEL=deepseek-v4-pro ./bin/mcp-gemini
+PROVIDER=deepseek PROVIDER_API_KEY=... PROVIDER_MODEL=deepseek-flash ./bin/mcp-gemini
 PROVIDER=qwen PROVIDER_API_KEY=... PROVIDER_MODEL=qwen3.7-max \
   PROVIDER_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1 ./bin/mcp-gemini
 ```
@@ -23,7 +23,7 @@ policy are server configuration, not tool parameters.
 | --- | --- |
 | `PROVIDER` | Required: `deepseek` or `qwen` |
 | `PROVIDER_API_KEY` | Required provider credential |
-| `PROVIDER_MODEL` | `deepseek-v4-pro`, `deepseek-v4-flash`, `qwen3.7-max`, `qwen3.7-plus`, or `qwen3.8-max` |
+| `PROVIDER_MODEL` | `deepseek-v4-pro`, `deepseek-flash`, `qwen3.7-max`, `qwen3.7-plus`, or `qwen3.8-max` |
 | `PROVIDER_BASE_URL` | Optional for DeepSeek; required for Qwen |
 | `PROVIDER_MAX_TOKENS` | `0` uses the API default |
 

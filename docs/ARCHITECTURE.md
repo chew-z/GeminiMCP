@@ -78,7 +78,7 @@ setup fails, so the server still starts and reports why
 
 | Provider | API | Model | Endpoint |
 | --- | --- | --- | --- |
-| DeepSeek | Responses | `deepseek-v4-pro`, `deepseek-v4-flash` | Defaults to `https://api.deepseek.com` |
+| DeepSeek | Responses | `deepseek-v4-pro`, `deepseek-flash` | Defaults to `https://api.deepseek.com` |
 | Qwen | Responses | `qwen3.7-max`, `qwen3.7-plus`, `qwen3.8-max` | `PROVIDER_BASE_URL` required |
 
 `provider.go:21` and `provider.go:24` are the source of truth. Qwen accepts a
@@ -106,7 +106,7 @@ DashScope-compatible endpoint such as
   with no `previous_response_id` chain. DeepSeek's endpoint is stateless; no
   cache headers are sent.
 - **Prequalification runs on a dedicated cheap model**
-  (`prequalifyModelForVendor`, `provider.go:43-45`: `deepseek-v4-flash`,
+  (`prequalifyModelForVendor`, `provider.go:43-45`: `deepseek-flash`,
   `qwen3.7-plus` — same credentials and endpoint). This is load-bearing, not
   just cost hygiene: a prequalify call immediately followed by generation on
   `qwen3.8-max` reliably wedged the generation in production (>300 s until

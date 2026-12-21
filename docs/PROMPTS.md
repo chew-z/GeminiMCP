@@ -19,7 +19,7 @@ The startup allowlist is:
 
 | Provider | Models |
 | --- | --- |
-| DeepSeek | `deepseek-v4-pro`, `deepseek-v4-flash` |
+| DeepSeek | `deepseek-v4-pro`, `deepseek-flash` |
 | Qwen | `qwen3.7-max`, `qwen3.7-plus`, `qwen3.8-max` |
 
 Configure `PROVIDER`, `PROVIDER_API_KEY`, and `PROVIDER_MODEL`. Qwen also

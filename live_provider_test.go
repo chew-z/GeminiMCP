@@ -12,7 +12,7 @@ import (
 
 // TestDeepSeekLive exercises the configured DeepSeek backend when explicitly
 // enabled: thinking-enabled generation, thinking-disabled (effort low), and
-// the prequalify provider on deepseek-v4-flash with JSON mode.
+// the prequalify provider on deepseek-flash with JSON mode.
 func TestDeepSeekLive(t *testing.T) {
 	if os.Getenv("PROVIDER") != "deepseek" || os.Getenv("PROVIDER_API_KEY") == "" {
 		t.Skip("set PROVIDER=deepseek and PROVIDER_API_KEY to run the DeepSeek live test")

@@ -10,7 +10,7 @@ Go 1.26+, an MCP client, and a configured provider are required. Set
 
 ```bash
 go build -o bin/mcp-gemini .
-PROVIDER=deepseek PROVIDER_API_KEY=... PROVIDER_MODEL=deepseek-v4-pro ./bin/mcp-gemini
+PROVIDER=deepseek PROVIDER_API_KEY=... PROVIDER_MODEL=deepseek-flash ./bin/mcp-gemini
 ```
 
 For Qwen, configure a compatible endpoint:
@@ -26,7 +26,7 @@ PROVIDER=qwen PROVIDER_API_KEY=... PROVIDER_MODEL=qwen3.7-max \
 | --- | --- | --- |
 | `PROVIDER` | Required | `deepseek` or `qwen` |
 | `PROVIDER_API_KEY` | Required | Provider credential |
-| `PROVIDER_MODEL` | Required | `deepseek-v4-pro`, `deepseek-v4-flash`, `qwen3.7-max`, `qwen3.7-plus`, or `qwen3.8-max` |
+| `PROVIDER_MODEL` | Required | `deepseek-v4-pro`, `deepseek-flash`, `qwen3.7-max`, `qwen3.7-plus`, or `qwen3.8-max` |
 | `PROVIDER_BASE_URL` | Qwen required | DeepSeek defaults to `https://api.deepseek.com` |
 | `PROVIDER_MAX_TOKENS` | Optional | `0` uses the API default |
 
