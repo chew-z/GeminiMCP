@@ -1,6 +1,6 @@
 ---
 title: GeminiMCP status
-date: 2026-12-19
+date: 2026-12-21
 status: active
 tags: [status]
 ---
@@ -24,12 +24,13 @@ tags: [status]
 
 ## Health
 
-- `task check` passes as of 2026-12-19 (16 gate findings fixed; see recent
-  changes).
-- `task lint:md` green as of 2026-12-19.
+- `task check` passes as of 2026-12-21 (deepseek-flash switch).
+- `task lint:md` green as of 2026-12-21.
 - Released: v1.1.0 on GitHub (`chew-z/GeminiMCP`). Production deployment
   serves HTTP transport on `karma.rrj.pl` behind nginx
-  (configs kept locally in `docs/nginx/`, gitignored).
+  (configs kept locally in `docs/nginx/`, gitignored). Verified live and
+  auth-enforcing 2026-12-21; production still runs the pre-switch binary on
+  `deepseek-v4-pro` — redeploy plus `PROVIDER_MODEL=deepseek-flash` pending.
 - No database: `POSTGRES.md` skeleton deleted 2026-12-19 (confirmed no
   database use in code or `go.mod`).
 - `AGENTS.md` stays declined (removed in `9661cbb`, still ignored); the
@@ -40,6 +41,11 @@ tags: [status]
 
 ## Recent changes
 
+- 2026-12-21: DeepSeek generation and prequalify switched from the stale
+  versioned `deepseek-v4-flash` id to the rolling `deepseek-flash` alias
+  (serves V4.1-Flash-1214); `deepseek-v4-pro` stays allowed (`1f7b31b`).
+  Production liveness, JWT auth, and serving model confirmed via MCP probe;
+  docs swept for consistency. Production redeploy still pending.
 - 2026-12-19: scaffold re-init (`--refresh`, rev `33f3480`) and init-finish
   session: Go 1.27 bump + `go fix`, gate findings fixed, `Taskfile.yml`
   merged (binary `mcp-gemini`; kept `run`/`run-http`/`release`), `.gitignore`

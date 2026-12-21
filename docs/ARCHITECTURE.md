@@ -103,8 +103,9 @@ DashScope-compatible endpoint such as
 - **Qwen session cache**: the dialect sends `x-dashscope-session-cache:
   enable` (`qwen_responses_dialect.go:42`); it works single-turn — measured
   2026-08-16, a repeated request hit the cache for 5144/5153 input tokens
-  with no `previous_response_id` chain. DeepSeek's endpoint is stateless; no
-  cache headers are sent.
+  with no `previous_response_id` chain. DeepSeek keeps no session chain and
+  sends no cache headers, but its API applies automatic server-side prompt
+  caching (production log 2026-12-21: `cached_tokens=256` on repeated calls).
 - **Prequalification runs on a dedicated cheap model**
   (`prequalifyModelForVendor`, `provider.go:43-45`: `deepseek-flash`,
   `qwen3.7-plus` — same credentials and endpoint). This is load-bearing, not
