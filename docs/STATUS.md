@@ -29,8 +29,8 @@ tags: [status]
 - Released: v1.1.0 on GitHub (`chew-z/GeminiMCP`). Production deployment
   serves HTTP transport on `karma.rrj.pl` behind nginx
   (configs kept locally in `docs/nginx/`, gitignored). Verified live and
-  auth-enforcing 2026-12-21; production still runs the pre-switch binary on
-  `deepseek-v4-pro` — redeploy plus `PROVIDER_MODEL=deepseek-flash` pending.
+  auth-enforcing 2026-12-21; redeployed 2026-12-21 to `deepseek-flash`
+  (generation and prequalify), confirmed by the startup log.
 - No database: `POSTGRES.md` skeleton deleted 2026-12-19 (confirmed no
   database use in code or `go.mod`).
 - `AGENTS.md` stays declined (removed in `9661cbb`, still ignored); the
@@ -41,11 +41,16 @@ tags: [status]
 
 ## Recent changes
 
+- 2026-12-21: dependency update — mcp-go v0.56.0 → v1.10.0 (test helper moved
+  to `server/servertest`; default CORS Allow-Headers now includes
+  MCP-Protocol-Version, assertion extended and stale note resolved),
+  openai-go/v3 v3.43.0 → v3.111.0, jwt/v5 v5.4.0; `go` directive unchanged at
+  1.27.0. `task check` green.
 - 2026-12-21: DeepSeek generation and prequalify switched from the stale
   versioned `deepseek-v4-flash` id to the rolling `deepseek-flash` alias
   (serves V4.1-Flash-1214); `deepseek-v4-pro` stays allowed (`1f7b31b`).
   Production liveness, JWT auth, and serving model confirmed via MCP probe;
-  docs swept for consistency. Production redeploy still pending.
+  docs swept for consistency. Production redeployed same day.
 - 2026-12-19: scaffold re-init (`--refresh`, rev `33f3480`) and init-finish
   session: Go 1.27 bump + `go fix`, gate findings fixed, `Taskfile.yml`
   merged (binary `mcp-gemini`; kept `run`/`run-http`/`release`), `.gitignore`

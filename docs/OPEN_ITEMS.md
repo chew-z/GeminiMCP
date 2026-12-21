@@ -24,10 +24,6 @@ tags: [open-items]
 
 ## Debt
 
-- **Stale mcp-go note** (2026-12-19): `http_server_test.go:391-392` still
-  says "mcp-go v0.51 default Allow-Headers does not yet include
-  MCP-Protocol-Version", but go.mod is on v0.56.0 — re-check the default
-  header list, extend the assertion or refresh the comment.
 - **Hardcoded serverInfo version** (2026-12-21): `main.go:28` advertises
   `"1.0.0"` in MCP `initialize` while the release tag is `v1.1.0` — clients
   see the wrong version. Tie it to the release version (see the versioning

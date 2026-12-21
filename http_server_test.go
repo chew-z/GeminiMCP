@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/mark3labs/mcp-go/server"
+	"github.com/mark3labs/mcp-go/server/servertest"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -346,7 +347,7 @@ func TestStreamableHTTPCORS_Headers(t *testing.T) {
 		if config.HTTPCORSEnabled || config.AuthEnabled {
 			opts = append(opts, server.WithHTTPContextFunc(createHTTPMiddleware(config, NewLogger(LevelError))))
 		}
-		ts := server.NewTestStreamableHTTPServer(mcpServer, opts...)
+		ts := servertest.NewTestStreamableHTTPServer(mcpServer, opts...)
 		t.Cleanup(ts.Close)
 		return ts
 	}
@@ -385,11 +386,11 @@ func TestStreamableHTTPCORS_Headers(t *testing.T) {
 		assert.Equal(t, "600", resp.Header.Get("Access-Control-Max-Age"))
 
 		allowHeaders := strings.ToLower(resp.Header.Get("Access-Control-Allow-Headers"))
-		for _, h := range []string{"content-type", "authorization", "mcp-session-id", "last-event-id"} {
+		for _, h := range []string{"content-type", "authorization", "mcp-session-id", "last-event-id", "mcp-protocol-version"} {
 			assert.Containsf(t, allowHeaders, h, "Allow-Headers must advertise %q", h)
 		}
-		// Note: mcp-go v0.51 default Allow-Headers does not yet include
-		// MCP-Protocol-Version; revisit on next mcp-go bump.
+		// mcp-go v1.10.0's default Allow-Headers includes MCP-Protocol-Version
+		// (plus Mcp-Method and Mcp-Name); the v0.51 gap noted here is closed.
 	})
 
 	t.Run("simple cross-origin response", func(t *testing.T) {
